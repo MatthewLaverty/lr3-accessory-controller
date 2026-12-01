@@ -52,6 +52,7 @@ Principles:
 - Unverified / TBD: deep-sleep current (not specified by Waveshare).
 
 ### 4.2 Relay blocks (x2)
+See [RELAY-BLOCK.md](RELAY-BLOCK.md) for build options, protection, and bench validation.
 - ESP32-class board with 8 outputs, each limited to 10 A, each individually fused.
 - Each output drives a relay coil or a small LED load. Prefer high-side switching (automotive loads share chassis ground).
 - Automotive-rated 12 V to 5 V buck converter, with TVS and reverse-polarity protection.

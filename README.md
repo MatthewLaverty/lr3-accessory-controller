@@ -5,5 +5,6 @@ Wireless accessory switching for a 2007 Land Rover LR3 SE: a 5" touchscreen cont
 Status: requirements and design (no hardware built yet).
 
 - [Requirements and design spec](docs/SPEC.md)
+- [Relay block build-out](docs/RELAY-BLOCK.md)
 
 Sibling project: [neon-digital-gauges](https://github.com/MatthewLaverty/neon-digital-gauges) (shares the ESP32-S3 + LVGL toolchain).
