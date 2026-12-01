@@ -129,3 +129,20 @@ Recommendation: a multi-pin sealed connector for outputs and inputs plus one gla
 1. Hose the closed box from all sides for 10 minutes, with a humidity indicator card inside.
 2. Run a heat and cool cycle (drive, soak, cool, rain-quench) and recheck for moisture.
 3. Re-inspect after the first week of driving.
+
+## 9. Buy list and sequence
+
+Buy first (needed to start the bench work):
+1. Two Waveshare ESP32-S3-ETH-8DI-8RO boards.
+2. Two external 2.4 GHz antennas with u.FL pigtails (confirm the board's connector first) and bulkhead connectors.
+3. Waveshare ESP32-S3-Touch-LCD-5 screen.
+4. OBD2 pass-through Y-cable or breakout for the CAN logging step.
+5. Bench supply access, a multimeter that can read standby current, and a few ferrules and fuses.
+
+Buy after the bench tests:
+1. Enclosures, breather vents, glands or sealed connectors, once conductor count is final.
+2. Fuses and fuse holders, TVS and reverse-polarity parts, once standby and inrush are measured.
+3. Voltage-sense parts (divider, filter, clamp, or I2C ADC), once the board's available pins are confirmed.
+4. Flyback diodes, once you have checked the winch and compressor relays.
+
+Sequence: bench one block and the screen, measure standby current and boot behavior, run the CAN logging on the truck, then install.

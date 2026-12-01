@@ -1,6 +1,6 @@
 # LR3 Wireless Accessory Controller: Requirements and Design Spec
 
-Vehicle: 2007 Land Rover LR3 SE (L319). Draft v0.1, 2026-11-30.
+Vehicle: 2007 Land Rover LR3 SE (L319). Draft v0.2, 2026-11-30.
 
 Evidence labels used below:
 - **Sourced**: backed by a linked manufacturer or official document.
@@ -52,7 +52,7 @@ Principles:
 - Unverified / TBD: deep-sleep current (not specified by Waveshare).
 
 ### 4.2 Relay blocks (x2)
-See [RELAY-BLOCK.md](RELAY-BLOCK.md) for build options, protection, and bench validation.
+Selected: Waveshare ESP32-S3-ETH-8DI-8RO for both blocks (see [RELAY-BLOCK.md](RELAY-BLOCK.md) for build options, protection, enclosure design, and bench validation). The exterior block (engine bay, about airbox height) is a trigger box driving the coils of existing relays; its antenna routes to the cabin side through the cabin air filter opening. Power is fed from 12 V into the board's 7-36 V terminal; no external buck converter.
 - ESP32-class board with 8 outputs, each limited to 10 A, each individually fused.
 - Each output drives a relay coil or a small LED load. Prefer high-side switching (automotive loads share chassis ground).
 - Automotive-rated 12 V to 5 V buck converter, with TVS and reverse-polarity protection.
@@ -204,5 +204,7 @@ The [sPOD BantamX](https://www.amazon.com/BantamX-Controller-Integrated-Bluetoot
 - Cutoff voltage, qualifying times, hard floor, and recovery hold time (to be measured).
 - Fridge internal cutoff voltage.
 - Whether to add a wired ignition fallback.
-- Block hardware selection and output stage (relay vs MOSFET).
+- Output stage is relay-based for v1; solid-state outputs deferred to a later revision.
+- Voltage-sense input: confirm ADC availability on the board header or add an I2C ADC.
+- Exterior block: temperature ratings, fluid compatibility, antenna pass-through at the cabin air filter housing (see RELAY-BLOCK.md section 8.6).
 - Optional later features: scenes and groups, current feedback, output dimming, output lockouts, phone app as second screen.
