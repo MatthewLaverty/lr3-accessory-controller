@@ -79,3 +79,53 @@ Battery -/chassis ground: single point; load returns go to chassis or the ground
 5. Measure LED driver inrush on each lighting load and compare to the relay's inrush limits.
 6. Drive each external relay coil, check for voltage spikes without the flyback diode, and confirm with it.
 7. Test the block inside its final enclosure at the installed position for radio dropouts.
+
+## 8. Decisions and exterior enclosure design (2026-11-30)
+
+Decisions:
+- Option A (Waveshare ESP32-S3-ETH-8DI-8RO) is selected for both blocks; user-stated price about $49 each.
+- Power from the 12 V feed into the board's 7-36 V terminal, so no external buck converter is needed. Bench work can use 5 V over USB-C.
+- Exterior block is a trigger box: its outputs drive the coils of existing relays (winch, compressor, lighting relays). Direct loads stay on the interior block unless they are small.
+- Exterior antenna is routed to the cabin side through the cabin air filter opening at the firewall, with no new holes.
+
+Exterior block mount: engine bay, at about airbox height. Target: splash-proof, not submersible.
+
+### 8.1 Water protection target
+- IPX4 means splashing water from any direction ([IEC 60529 summary](https://standardclarity.com/standards/iec-60529/)); the IPX4 test sprays from all directions including below ([Exotest](https://exotest-group.com/en/ingress-protection/rain.html)). Road spray from below applies here.
+- Buy an enclosure rated IP65 or better. One enclosure guide calls IP65 the usual outdoor minimum and IP66 the safer choice ([Enclosure Company](https://www.enclosurecompany.com/guides/ip-ratings), vendor guide).
+- The rating covers only the empty box. Cable entries and any added hole decide the real result. Keep the lid free of added holes.
+
+### 8.2 Breathing
+A sealed box that heats and cools can draw moisture in through seals and glands ([SCN](https://scn.eu/en/guides/ip-ratings/)). An engine bay heats during driving and cools fast in rain, which is the worst case. Add an ePTFE breather vent, which equalizes pressure and blocks liquid water, dust, and oil ([H-O Products](https://h-oproducts.com/industry-applications/outdoor-ip-rated-harsh-environment-sealing/)). Mount it on a shaded or downward-facing side.
+
+### 8.3 Getting wires through
+Estimated conductor count (TBD): 2 power, up to 8 output triggers, up to 3 sense inputs, plus one coax.
+
+| Method | For | Against |
+|---|---|---|
+| One cable gland per wire or cable | Simple, cheap, easy to inspect | Many holes in the box |
+| One or two multi-conductor jacketed cables through glands, splitting at a junction near the relays | Fewest holes | Splitting point must also be protected |
+| Sealed multi-pin bulkhead connector with a pigtail inside | Box can be unplugged and swapped without cutting wire | Connector pin ratings and sealed mating must be confirmed (TBD) |
+
+Recommendation: a multi-pin sealed connector for outputs and inputs plus one gland for power, or glands only if the count stays low. All entries on the bottom face, with a drip loop on every cable outside the box.
+
+### 8.4 Antenna route
+- Seal the coax at the box wall with a bulkhead connector with an O-ring, or a gland.
+- Thin pigtail coax is lossy at 2.4 GHz, so keep the run short and measure RSSI and packet loss with the real cable and real antenna position (TBD).
+- Not verified: the LR3 cabin air filter housing layout. The main risk is creating a water path into the cabin or blocking airflow. Use a grommet or seal at the pass-through.
+
+### 8.5 Mounting and internals
+- Mount vertically on a bracket with the entries facing down, away from the exhaust manifold and other heat sources; light-colored box.
+- Board on standoffs on a back plate; ferrules on every terminal; adhesive-lined heat shrink; dielectric grease on connectors.
+- Trigger mode means thin wires only, so a single small fuse on the relay COM bus protects the internal bus wire. Any direct-load channel gets its own fuse at its COM feed. Fuse values TBD.
+
+### 8.6 Open items for this enclosure
+- Board, relay, and module temperature ratings against the engine bay; log the actual temperature at the mount after a hard drive and heat soak.
+- Box and gasket compatibility with engine bay fluids.
+- Exact connector and gland sizes once the conductor count is final.
+- Confirm the board's external antenna connector.
+
+### 8.7 Enclosure test
+1. Hose the closed box from all sides for 10 minutes, with a humidity indicator card inside.
+2. Run a heat and cool cycle (drive, soak, cool, rain-quench) and recheck for moisture.
+3. Re-inspect after the first week of driving.
